@@ -1,0 +1,119 @@
+{
+  "description": "Retrieve the log streaming status for the provided log type. OAuth Scope: `log_streaming:read`.",
+  "operationId": "get_log_streaming_status",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The type of log.",
+      "name": "log_type",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/logging/{logType}/stream/status",
+  "response": {
+    "schema": {
+      "description": "Latest status of log stream publishing for a specific type of log.",
+      "example": {
+        "lastActivity": "2024-06-10T15:42:13.984555636Z",
+        "lastError": "",
+        "maxBodySize": 524288,
+        "numBytesSent": 17238983,
+        "numEntriesSent": 8363,
+        "numFailedRequests": 5434,
+        "numSpoofedEntries": 0,
+        "numTotalRequests": 10610,
+        "rateBytesSent": 3.524073767296142,
+        "rateEntriesSent": 0.008564949767446907,
+        "rateFailedRequests": 4.143111922054076e-157,
+        "rateTotalRequests": 0.0037038341100629458
+      },
+      "properties": {
+        "lastActivity": {
+          "description": "Timestamp of the most recent publishing activity, in RFC 3339 format.",
+          "example": "2024-06-10T15:42:13.984555636Z",
+          "type": "string"
+        },
+        "lastError": {
+          "description": "The most recent error (if any).",
+          "example": "Something went wrong.",
+          "type": "string"
+        },
+        "maxBodySize": {
+          "description": "The size of the largest single request body.",
+          "example": 524288,
+          "type": "integer"
+        },
+        "numBytesSent": {
+          "description": "Total bytes published across all requests.",
+          "example": 17238983,
+          "type": "integer"
+        },
+        "numEntriesSent": {
+          "description": "The total number of entries published.",
+          "example": 8363,
+          "type": "integer"
+        },
+        "numFailedRequests": {
+          "description": "The total number of requests to the streaming endpoint that have failed.",
+          "example": 5434,
+          "type": "integer"
+        },
+        "numSpoofedEntries": {
+          "description": "The number of spoofed entries published. A spoofed entry is one that failed to validate because we did not see receive a matching flow log from the other side of the connection.",
+          "example": 0,
+          "type": "integer"
+        },
+        "numTotalRequests": {
+          "description": "The total number of requests made to the streaming endpoint.",
+          "example": 10610,
+          "type": "integer"
+        },
+        "rateBytesSent": {
+          "description": "The exponentially weighted moving average rate at which data is being streamed to the endpoint, in bytes per second.",
+          "example": 3.524073767296142,
+          "type": "number"
+        },
+        "rateEntriesSent": {
+          "description": "The exponentially weighted moving average rate at which entries are being sent to the endpoint, in entries per second.",
+          "example": 0.008564949767446907,
+          "type": "number"
+        },
+        "rateFailedRequests": {
+          "description": "The exponentially weighted moving average rate at which requests are failing, in requests per second.",
+          "example": 4.143111922054076e-157,
+          "type": "number"
+        },
+        "rateTotalRequests": {
+          "description": "The exponentially weighted moving average rate at which requests are being made to the endpoint, in requests per second.",
+          "example": 0.0037038341100629458,
+          "type": "number"
+        }
+      },
+      "required": [
+        "lastActivity",
+        "lastError",
+        "maxBodySize",
+        "numBytesSent",
+        "numEntriesSent",
+        "numSpoofedEntries",
+        "numTotalRequests",
+        "numFailedRequests",
+        "rateBytesSent",
+        "rateEntriesSent",
+        "rateTotalRequests",
+        "rateFailedRequests"
+      ],
+      "type": "object"
+    }
+  },
+  "summary": "Get log streaming status",
+  "tags": [
+    "Logging"
+  ]
+}

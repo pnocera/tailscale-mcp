@@ -1,0 +1,75 @@
+{
+  "description": "Retrieve a specific user invite.",
+  "operationId": "get_user_invite",
+  "parameters": [
+    {
+      "description": "ID of the user invite.",
+      "name": "user_invite_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/user-invites/{userInviteId}",
+  "response": {
+    "schema": {
+      "description": "A user invite is an active invitation that lets a user join a tailnet\nwith a preassigned [user role](https://tailscale.com/kb/1138/user-roles).\n\nEach user invite has a unique ID that is used to identify the invite\nin API calls. You can find all user invite IDs for a particular tailnet\nby [listing user invites](#tag/userinvites/get/tailnet/{tailnet}/user-invites).\n",
+      "properties": {
+        "email": {
+          "description": "The email to which the invite was sent.\nIf empty, the invite was not emailed to anyone,\nbut the inviteUrl can be shared manually.\n",
+          "example": "user@example.com",
+          "type": "string"
+        },
+        "id": {
+          "description": "The unique identifier for the invite.\nSupply this value wherever `userInviteId` is indicated in the endpoint.\n",
+          "example": "12346",
+          "type": "string"
+        },
+        "inviteUrl": {
+          "description": "Included when `email` is not part of the tailnet's domain,\nor when `email` is empty. It is the link to accept the invite.\n\nWhen included, anyone with this link can accept the invite.\nIt is not restricted to the person to which the invite was emailed.\n\nWhen `email` is part of the tailnet's domain (has the same @domain.com\nsuffix as the tailnet), the user can join the tailnet automatically by\nlogging in with their domain email at https://login.tailscale.com/start.\nThey'll be assigned the specified `role` upon signing in for the first\ntime.\n",
+          "example": "https://login.tailscale.com/admin/invite/<code>",
+          "type": "string"
+        },
+        "inviterId": {
+          "description": "The ID of the user who created the invite.\n",
+          "example": 22012,
+          "type": "number"
+        },
+        "lastEmailSentAt": {
+          "description": "The last time the invite was attempted to be sent to Email.\nOnly ever set if `email` is not empty.\n",
+          "example": "2024-04-03T21:38:49.333829261Z",
+          "format": "date-time",
+          "type": "string"
+        },
+        "role": {
+          "description": "The tailnet user role to assign to the invited user upon accepting the invite.\n",
+          "enum": [
+            "member",
+            "admin",
+            "it-admin",
+            "network-admin",
+            "billing-admin",
+            "auditor"
+          ],
+          "example": "admin",
+          "type": "string"
+        },
+        "tailnetId": {
+          "description": "The ID of the tailnet to which the user was invited.\n",
+          "example": 59954,
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "tailnetId",
+        "inviterId"
+      ],
+      "type": "object"
+    }
+  },
+  "summary": "Get a user invite",
+  "tags": [
+    "UserInvites"
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "description": "List all configuration audit logs for a tailnet. OAuth Scope: `logs:configuration:read`.",
+  "operationId": "list_configuration_audit_logs",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The start of the time window for which to retrieve logs, in RFC 3339 format.",
+      "name": "start",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The end of the time window for which to retrieve logs, in RFC 3339 format.",
+      "name": "end",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "List of filters on actors, either exact actor IDs or a wildcard search on login name or display name indicated as `~search`.",
+      "name": "actor",
+      "required": false,
+      "type": "Vec<String>"
+    },
+    {
+      "description": "List of target elements for which to filter, attempts to match any part of any of the targets to any of the given strings.",
+      "name": "target",
+      "required": false,
+      "type": "Vec<String>"
+    },
+    {
+      "description": "List of events for which to filter.",
+      "name": "event",
+      "required": false,
+      "type": "Vec<String>"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/logging/configuration",
+  "response": {
+    "schema": {
+      "description": "A structured response for all of a Tailnet's audit logs over a period of time.",
+      "properties": {
+        "logs": {
+          "description": "Matching log entries, ordered chronologically.",
+          "items": {
+            "example": {
+              "action": "CREATE",
+              "actor": {
+                "displayName": "Lion Dahlia Armadillo",
+                "id": "uZKk3KSfrH11DEVEL",
+                "loginName": "lion.dahlia.armadillo@example.com",
+                "type": "USER"
+              },
+              "deferredAt": "0001-01-01T00:00:00Z",
+              "eventGroupID": "0378d8f57300d172ef7ae3826e097ef0",
+              "eventTime": "2024-06-06T15:25:26.583893Z",
+              "origin": "ADMIN_CONSOLE",
+              "target": {
+                "id": "nBLYviWLGB21DEVEL",
+                "isEphemeral": true,
+                "name": "silver-robin-horse-albatross-armadillo.taile18a.ts.net",
+                "type": "NODE"
+              },
+              "type": "CONFIG"
+            },
+            "properties": {
+              "action": {
+                "description": "The type of change attempted against the `target`.",
+                "enum": [
+                  "LOGIN",
+                  "LOGOUT",
+                  "CREATE",
+                  "UPDATE",
+                  "DELETE",
+                  "CANCEL",
+                  "REVOKE",
+                  "APPROVE",
+                  "SUSPEND",
+                  "RESTORE",
+                  "ENABLE",
+                  "DISABLE",
+                  "ACCEPT",
+                  "EXPIRED",
+                  "PUSH_USER",
+                  "PUSH_GROUP",
+                  "VERIFY",
+                  "JOIN_WAITLIST",
+                  "INVITE",
+                  "JOIN",
+                  "LEAVE",
+                  "RESEND",
+                  "MIGRATE_AUTH_PROVIDER"
+                ],
+                "example": "CREATE",
+                "type": "string"
+              },
+              "actionDetails": {
+                "description": "Additional information about the event, such as a client-provided reason, if it exists.",
+                "type": "string"
+              },
+              "actor": {
+                "description": "The person who caused the action related to this event.",
+                "properties": {
+                  "displayName": {
+                    "description": "The display name of the actor at time of the action.",
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "The ID (user ID or node ID) of the actor.",
+                    "example": "uZKk3KSfrH11DEVEL",
+                    "type": "string"
+                  },
+                  "loginName": {
+                    "description": "The login name of the actor at time of the action.",
+                    "example": "lion.dahlia.armadillo@example.com",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "Indicates the tags owning a node. Its value is only set if `type` is `NODE`.",
+                    "example": [
+                      "server",
+                      "datacenter1"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "description": "The entity type of the actor.",
+                    "enum": [
+                      "USER",
+                      "NODE",
+                      "AUTOMATED_WORKER",
+                      "OAUTH_CLIENT",
+                      "SCIM",
+                      "MULLVAD",
+                      "LOGSTREAM",
+                      "SECRET_SCANNER"
+                    ],
+                    "example": "USER",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "deferredAt": {
+                "description": "Timestamp recording the time that the audit log rate limiter enqueued the record to be logged at a future time, in RFC 3339 format.",
+                "example": "0001-01-01T00:00:00Z",
+                "type": "string"
+              },
+              "error": {
+                "description": "Provided when the configuration change failed to be completed. It is a user-presentable reason for the failure.",
+                "type": "string"
+              },
+              "eventGroupID": {
+                "description": "Identifier assigned to one or more audit log events, all of which are the result of a single operation.",
+                "example": "0378d8f57300d172ef7ae3826e097ef0",
+                "type": "string"
+              },
+              "eventTime": {
+                "description": "Timestamp of the audit log event, in RFC 3339 format.",
+                "example": "2024-06-06T15:25:26.583893Z",
+                "type": "string"
+              },
+              "new": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ],
+                "description": "The value of `target.property` after the event."
+              },
+              "old": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "items": {},
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ],
+                "description": "The value of `target.property`` prior to the event."
+              },
+              "origin": {
+                "description": "The initiator of the action that generated the event, typically an API or user interface, like the Tailscale admin panel.",
+                "enum": [
+                  "ADMIN_CONSOLE",
+                  "CONFIG_API",
+                  "CONTROL",
+                  "IDENTITY_PROVIDER",
+                  "NODE",
+                  "SUPPORT_REQUEST",
+                  "STRIPE",
+                  "SECURITY_NOTIFICATION",
+                  "LEGAL_NOTIFICATION"
+                ],
+                "example": "ADMIN_CONSOLE",
+                "type": "string"
+              },
+              "target": {
+                "description": "The object of this event's action.",
+                "properties": {
+                  "id": {
+                    "description": "The unique ID (user id, tailnet SID, or node id) of the target.",
+                    "example": "nBLYviWLGB21DEVEL",
+                    "type": "string"
+                  },
+                  "isEphemeral": {
+                    "description": "Indicates whether the target is ephemeral. Its value should only be set if `type` is `NODE``.",
+                    "example": true,
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "description": "Name of the entity at time of the action.",
+                    "example": "silver-robin-horse-albatross-armadillo.taile18a.ts.net",
+                    "type": "string"
+                  },
+                  "property": {
+                    "description": "The property name on this target which was updated by the event. When empty, the event didn't update any fields on this target.",
+                    "enum": [
+                      "ACL",
+                      "ACL_TAGS",
+                      "ACCOUNT_EMAIL",
+                      "ADDRESS",
+                      "ALLOWED_IPS",
+                      "AUTO_APPROVED_ROUTES",
+                      "ATTRIBUTES",
+                      "BILLING_OWNER",
+                      "COLLECT_SERVICES",
+                      "COLLECT_POSTURE_IDENTITY",
+                      "MULLVAD_VPN",
+                      "DNS_CONFIG",
+                      "EMAIL",
+                      "EXIT_NODE",
+                      "FEATURE",
+                      "FILE_SHARING",
+                      "HTTPS",
+                      "KEY_EXPIRY_TIME",
+                      "KEY_EXPIRY",
+                      "LOG_EXIT_FLOWS",
+                      "LOGSTREAM_ENDPOINT",
+                      "MAGIC_DNS",
+                      "MACHINE_AUTH_NEEDED",
+                      "MACHINE_APPROVAL_NEEDED",
+                      "USER_APPROVAL_REQUIRED",
+                      "MACHINE_NAME",
+                      "MAX_KEY_DURATION",
+                      "NETWORK_FLOW_LOGGING",
+                      "GEOSTEERING",
+                      "NODE_SHARE",
+                      "TAILNET_INVITE",
+                      "PAYMENT_INFO",
+                      "POSTURE_IDENTITY",
+                      "POSTURE_INTEGRATION",
+                      "USER_ROLE",
+                      "SCIM",
+                      "SECURITY_EMAIL",
+                      "STRIPE_CUSTOMER_ID",
+                      "SUBSCRIPTION",
+                      "SUBSCRIBED_EVENTS",
+                      "SUPPORT_EMAIL",
+                      "SECRET",
+                      "TCD",
+                      "TKA",
+                      "AUTH_PROVIDER"
+                    ],
+                    "example": "ALLOWED_IPS",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "The entity type of Target.",
+                    "enum": [
+                      "TAILNET",
+                      "USER",
+                      "GROUP",
+                      "NODE",
+                      "API_KEY",
+                      "INVITE",
+                      "SHARE",
+                      "BILLING",
+                      "ADMIN_CONSOLE",
+                      "WEB_INTERFACE",
+                      "WEBHOOK_ENDPOINT",
+                      "FAILED_REQUEST"
+                    ],
+                    "example": "NODE",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": {
+                "description": "The type of log (always \"CONFIG\").",
+                "enum": [
+                  "CONFIG"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "eventTime",
+              "type",
+              "eventGroupID",
+              "origin",
+              "actor",
+              "target",
+              "action"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "tailnet": {
+          "description": "The tailnet on which the logged configuration changes were made.",
+          "example": "example.com",
+          "type": "string"
+        },
+        "version": {
+          "description": "Version of audit logs response.",
+          "example": 1.1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List configuration audit logs",
+  "tags": [
+    "Logging"
+  ]
+}

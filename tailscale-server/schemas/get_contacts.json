@@ -1,0 +1,102 @@
+{
+  "description": "Retrieve the tailnet's current contacts. OAuth Scope: `account_settings:read`.",
+  "operationId": "get_contacts",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/contacts",
+  "response": {
+    "schema": {
+      "properties": {
+        "account": {
+          "description": "A tailnet contact.",
+          "example": {
+            "email": "user@example.com",
+            "fallbackEmail": "otheruser@example.com\"",
+            "needsVerification": true
+          },
+          "properties": {
+            "email": {
+              "description": "The contact's email address.",
+              "example": "user@example.com",
+              "type": "string"
+            },
+            "fallbackEmail": {
+              "description": "The email address used when contact's email address has not been verified.",
+              "example": "otheruser@example.com",
+              "type": "string"
+            },
+            "needsVerification": {
+              "description": "Indicates whether the contact's email address still needs to be verified.",
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "security": {
+          "description": "A tailnet contact.",
+          "example": {
+            "email": "user@example.com",
+            "fallbackEmail": "otheruser@example.com\"",
+            "needsVerification": true
+          },
+          "properties": {
+            "email": {
+              "description": "The contact's email address.",
+              "example": "user@example.com",
+              "type": "string"
+            },
+            "fallbackEmail": {
+              "description": "The email address used when contact's email address has not been verified.",
+              "example": "otheruser@example.com",
+              "type": "string"
+            },
+            "needsVerification": {
+              "description": "Indicates whether the contact's email address still needs to be verified.",
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "support": {
+          "description": "A tailnet contact.",
+          "example": {
+            "email": "user@example.com",
+            "fallbackEmail": "otheruser@example.com\"",
+            "needsVerification": true
+          },
+          "properties": {
+            "email": {
+              "description": "The contact's email address.",
+              "example": "user@example.com",
+              "type": "string"
+            },
+            "fallbackEmail": {
+              "description": "The email address used when contact's email address has not been verified.",
+              "example": "otheruser@example.com",
+              "type": "string"
+            },
+            "needsVerification": {
+              "description": "Indicates whether the contact's email address still needs to be verified.",
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Get contacts",
+  "tags": [
+    "Contacts"
+  ]
+}

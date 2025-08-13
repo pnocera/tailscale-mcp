@@ -1,0 +1,53 @@
+{
+  "description": "Get an AWS external id to use for streaming tailnet logs to S3 using role-based authentication, creating a new one for this tailnet when necessary. OAuth Scope: `log_streaming`.",
+  "operationId": "get_aws_external_id",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/aws-external-id",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "If set to true, this same AWS external id will be returned on future calls to this endpoint, if and only if those calls also mark `reusable` as true, and the ID has not yet been linked with an AWS account.",
+        "name": "reusable"
+      }
+    ],
+    "schema": {
+      "reusable": {
+        "description": "If set to true, this same AWS external id will be returned on future calls to this endpoint, if and only if those calls also mark `reusable` as true, and the ID has not yet been linked with an AWS account.",
+        "type": "boolean"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "description": "An external ID for use in authenticating to AWS using role-based authentication.",
+      "example": {
+        "externalId": "60fe9ce7-7791-4ab3-ab34-4294f5972725",
+        "tailscaleAwsAccountId": "001234567890"
+      },
+      "properties": {
+        "externalId": {
+          "description": "The external id that Tailscale will supply to AWS when authenticating using role-based authentication.",
+          "example": "60fe9ce7-7791-4ab3-ab34-4294f5972725",
+          "type": "string"
+        },
+        "tailscaleAwsAccountId": {
+          "description": "The AWS account id that Tailscale will supply to AWS when authenticating using role-based authentication.",
+          "example": 1234567890,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Create or get AWS external id",
+  "tags": [
+    "Logging"
+  ]
+}

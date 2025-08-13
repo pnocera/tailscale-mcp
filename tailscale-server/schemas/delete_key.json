@@ -1,0 +1,23 @@
+{
+  "description": "Deletes a specific api access token or auth key. OAuth Scope: `api_access_tokens` grants access to personal API access tokens. OAuth Scope: `auth_keys` grants access to machine auth keys. OAuth Scope: `oauth_keys` grants access to OAuth clients and OAuth tokens.",
+  "operationId": "delete_key",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The id of the key. The key ID can be found in the &#91;admin console&#93;(https://login.tailscale.com/admin/settings/keys).",
+      "name": "key_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/keys/{keyId}",
+  "summary": "Delete key",
+  "tags": [
+    "Keys"
+  ]
+}

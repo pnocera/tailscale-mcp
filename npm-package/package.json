@@ -1,0 +1,43 @@
+{
+  "name": "@tailscale/mcp-server",
+  "version": "0.1.0",
+  "description": "Tailscale MCP (Model Context Protocol) server - easily integrate Tailscale API with AI assistants",
+  "keywords": ["tailscale", "mcp", "ai", "api", "model-context-protocol"],
+  "bin": {
+    "tailscale-mcp": "./bin/run.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/install.js",
+    "test": "node bin/run.js --help"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tailscale-mcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "tar": "^6.2.0",
+    "rimraf": "^5.0.5"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "description": "Accepts the invitation to share a device into the requesting user's tailnet. Note that device invites cannot be accepted using an API access token generated from an OAuth client as the shared device is scoped to a user.",
+  "operationId": "accept_device_invite",
+  "path": "/device-invites/-/accept",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "The URL of the invite (in the form `https://login.tailscale.com/admin/invite/&#123;code&#125;`) or the `&#123;code&#125;` component of the URL.",
+        "example": "https://login.tailscale.com/admin/invite/xxxxxx",
+        "name": "invite"
+      }
+    ],
+    "schema": {
+      "invite": {
+        "description": "The URL of the invite (in the form `https://login.tailscale.com/admin/invite/{code}`) or the `{code}` component of the URL.\n",
+        "example": "https://login.tailscale.com/admin/invite/xxxxxx",
+        "type": "string"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "properties": {
+        "acceptedBy": {
+          "description": "The user accepting the device share invite.\n",
+          "properties": {
+            "displayName": {
+              "description": "The display name of the user who accepted the share invite.\n",
+              "example": "Another User",
+              "type": "string"
+            },
+            "id": {
+              "description": "The ID of the user who accepted the share invite.\n",
+              "example": "33233",
+              "type": "string"
+            },
+            "loginName": {
+              "description": "The email address of the user who accepted the share invite.\n",
+              "example": "anotheruser@example2.com",
+              "type": "string"
+            },
+            "profilePicURL": {
+              "description": "The profile pic URL for the user who accepted the share invite.\n",
+              "example": "",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "device": {
+          "description": "Information about the device being shared.\n",
+          "properties": {
+            "fqdn": {
+              "description": "The MagicDNS name of the device.\nLearn more about MagicDNS at https://tailscale.com/kb/1081/.\n",
+              "example": "my-phone.something.ts.net",
+              "type": "string"
+            },
+            "id": {
+              "description": "The `nodeId` for the device.\n",
+              "example": "12346",
+              "type": "string"
+            },
+            "includeExitNode": {
+              "description": "Specifies whether the invited user is able to use the\ndevice as an exit node when the device is advertising as one.\n",
+              "example": false,
+              "type": "boolean"
+            },
+            "ipv4": {
+              "description": "The IPv4 address of the device.\n",
+              "example": "100.x.y.z",
+              "type": "string"
+            },
+            "ipv6": {
+              "description": "The IPv6 address of the device.\n",
+              "example": "fd7a:115c:x::y:z",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name of the device.\n",
+              "example": "my-phone",
+              "type": "string"
+            },
+            "os": {
+              "description": "The operating system that the device is running.\n",
+              "example": "iOS",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "sharer": {
+          "description": "The user who create the device share invite.\n",
+          "properties": {
+            "displayName": {
+              "description": "The display name of the user who created the share invite.\n",
+              "example": "Some User",
+              "type": "string"
+            },
+            "id": {
+              "description": "The ID of the user who created the share invite.\n",
+              "example": "22012",
+              "type": "string"
+            },
+            "loginName": {
+              "description": "The email address of the user who created the share invite.\n",
+              "example": "someuser@example.com",
+              "type": "string"
+            },
+            "profilePicURL": {
+              "description": "The profile pic URL for the user who created the share invite.\n",
+              "example": "",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Accept a device invite",
+  "tags": [
+    "DeviceInvites"
+  ]
+}

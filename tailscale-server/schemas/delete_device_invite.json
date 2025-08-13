@@ -1,0 +1,17 @@
+{
+  "description": "Delete a specific device invite. OAuth Scope: `device_invites`.",
+  "operationId": "delete_device_invite",
+  "parameters": [
+    {
+      "description": "ID of the device invite.",
+      "name": "device_invite_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device-invites/{deviceInviteId}",
+  "summary": "Delete a device invite",
+  "tags": [
+    "DeviceInvites"
+  ]
+}

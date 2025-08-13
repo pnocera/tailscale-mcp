@@ -1,0 +1,48 @@
+{
+  "description": "Set the DNS preferences for a tailnet; specifically, the MagicDNS setting. Note that MagicDNS is dependent on DNS servers. Learn about &#91;MagicDNS&#93;(https://tailscale.com/kb/1081). If there is at least one DNS server, then MagicDNS can be enabled. Otherwise, it returns an error. Note that removing all nameservers will turn off MagicDNS. To reenable it, nameservers must be added back, and MagicDNS must be explicitly turned on.",
+  "operationId": "set_dns_preferences",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/dns/preferences",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "Whether MagicDNS is active for this tailnet.",
+        "example": true,
+        "name": "magic_dns"
+      }
+    ],
+    "schema": {
+      "magicDNS": {
+        "description": "Whether MagicDNS is active for this tailnet.\n",
+        "example": true,
+        "type": "boolean"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "properties": {
+        "magicDNS": {
+          "description": "Whether MagicDNS is active for this tailnet.\n",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "magicDNS"
+      ],
+      "type": "object"
+    }
+  },
+  "summary": "Set DNS preferences",
+  "tags": [
+    "DNS"
+  ]
+}

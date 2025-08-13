@@ -1,0 +1,23 @@
+{
+  "description": "Deletes the device from its tailnet. The device must belong to the requesting user's tailnet. Deleting devices shared with the tailnet is not supported. OAuth Scope: `devices:core`.",
+  "operationId": "delete_device",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Optionally controls whether the response returns **all** fields or only a predefined subset of fields. Currently, there are two supported options: -**`all`:** return all fields in the response -**`default`:** return the following fields -`addresses` -`id` -`nodeId` -`user` -`name` -`hostname` -`clientVersion` -`updateAvailable` -`os` -`created` -`lastSeen` -`keyExpiryDisabled` -`expires` -`authorized` -`isExternal` -`machineKey` -`nodeKey` -`blocksIncomingConnections` -`tailnetLockKey` -`tailnetLockError` -`tags` -`isEphemeral` If the `fields` parameter is not supplied, then the default (limited fields) option is used.",
+      "name": "fields",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}",
+  "summary": "Delete a device",
+  "tags": [
+    "Devices"
+  ]
+}

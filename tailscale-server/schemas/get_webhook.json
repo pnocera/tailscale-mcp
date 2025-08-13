@@ -1,0 +1,99 @@
+{
+  "description": "Retrieve a specific webhook. OAuth Scope: `webhooks:read`.",
+  "operationId": "get_webhook",
+  "parameters": [
+    {
+      "description": "ID for the webhook endpoint.",
+      "name": "endpoint_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/webhooks/{endpointId}",
+  "response": {
+    "schema": {
+      "properties": {
+        "created": {
+          "description": "The time the webhook endpoint was created.\n",
+          "example": "2022-12-01T05:23:30Z",
+          "format": "date-time",
+          "type": "string"
+        },
+        "creatorLoginName": {
+          "description": "The login name for the creator of the webhook endpoint.\nIn some cases, such as webhooks created with an OAuth client, this can be blank.\n",
+          "example": "user@example.com",
+          "type": "string"
+        },
+        "endpointId": {
+          "description": "ID of the webhook endpoint.\n",
+          "example": "123456",
+          "type": "string"
+        },
+        "endpointUrl": {
+          "description": "The endpoint that events are sent to from Tailscale via POST requests.\n",
+          "example": "https://example.com/endpoint",
+          "type": "string"
+        },
+        "lastModified": {
+          "description": "The time the webhook endpoint was last modified.\n",
+          "example": "2022-12-01T05:23:30Z",
+          "format": "date-time",
+          "type": "string"
+        },
+        "providerType": {
+          "description": "The provider type for the webhook destination, or an empty string if none are applicable.\nOutgoing webhook events are sent in the format expected by the provider type if non-empty.\n",
+          "enum": [
+            "slack",
+            "mattermost",
+            "googlechat",
+            "discord"
+          ],
+          "example": "slack",
+          "type": "string"
+        },
+        "secret": {
+          "description": "The webhook secret associated with the endpoint.\nOnly populated on creation or when the secret is rotated.\n\nThis secret is used for generating the `Tailscale-Webhook-Signature` header in requests sent to the endpoint URL.\nLearn more about [verifying webhook event signatures](/kb/1213/webhooks#verifying-an-event-signature).\n",
+          "example": "xxxxx",
+          "format": "password",
+          "type": "string"
+        },
+        "subscriptions": {
+          "description": "The list of subscribed events that trigger POST requests to the configured endpoint URL.\nLearn more about [webhook events](/kb/1213/webhooks#events).\n",
+          "example": [
+            "nodeCreated",
+            "userDeleted"
+          ],
+          "items": {
+            "enum": [
+              "nodeCreated",
+              "nodeNeedsApproval",
+              "nodeApproved",
+              "nodeKeyExpiringInOneDay",
+              "nodeKeyExpired",
+              "nodeDeleted",
+              "nodeSigned",
+              "nodeNeedsSignature",
+              "policyUpdate",
+              "userCreated",
+              "userNeedsApproval",
+              "userSuspended",
+              "userRestored",
+              "userDeleted",
+              "userApproved",
+              "userRoleUpdated",
+              "subnetIPForwardingNotEnabled",
+              "exitNodeIPForwardingNotEnabled"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Get webhook",
+  "tags": [
+    "Webhooks"
+  ]
+}

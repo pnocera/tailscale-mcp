@@ -1,0 +1,33 @@
+{
+  "description": "When a device is added to a tailnet, its Tailscale IPv4 address is set at random either from the CGNAT range, or a subset of the CGNAT range specified by an &#91;ip pool&#93;(https://tailscale.com/kb/1304/ip-pool). This endpoint can be used to replace the existing IPv4 address with a specific value. This action will break any existing connections to this machine. You will need to reconnect to this machine using the new IP address. You may also need to flush your DNS cache. OAuth Scope: `devices:core`.",
+  "operationId": "set_device_ip",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/ip",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "The new IPv4 address for the device.",
+        "example": "100.80.0.1",
+        "name": "ipv4"
+      }
+    ],
+    "schema": {
+      "ipv4": {
+        "description": "The new IPv4 address for the device.\n",
+        "example": "100.80.0.1",
+        "type": "string"
+      }
+    }
+  },
+  "summary": "Set device IPv4 address",
+  "tags": [
+    "Devices"
+  ]
+}

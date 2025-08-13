@@ -1,0 +1,42 @@
+{
+  "description": "This endpoint works in one of two modes, neither of which modifies your current tailnet policy file: -Run ACL tests: When the request body contains ACL tests as a JSON array, Tailscale runs ACL tests against the tailnet's current policy file. Learn more about &#91;ACL tests&#93;(https://tailscale.com/kb/1337/acl-syntax#tests). -Validate a new policy file: When the request body is a JSON object, Tailscale interprets the body as a hypothetical new tailnet policy file with new ACLs, including any new rules and tests. It validates that the policy file is parsable and runs tests to validate the existing rules. In either case, this method does not modify the tailnet policy file in any way. OAuth Scope: `policy_file:read`.",
+  "operationId": "validate_and_test_policy_file",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/acl/validate",
+  "response": {
+    "schema": {
+      "properties": {
+        "data": {
+          "example": [
+            {
+              "errors": [
+                "address \"2.2.2.2:22\": want: Drop, got: Accept"
+              ],
+              "user": "user1@example.com"
+            }
+          ],
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "message": {
+          "example": "test(s) failed",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Validate and test policy file",
+  "tags": [
+    "PolicyFile"
+  ]
+}

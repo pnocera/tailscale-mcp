@@ -1,0 +1,17 @@
+{
+  "description": "Delete a specific webhook. OAuth Scope: `webhooks`.",
+  "operationId": "delete_webhook",
+  "parameters": [
+    {
+      "description": "ID for the webhook endpoint.",
+      "name": "endpoint_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/webhooks/{endpointId}",
+  "summary": "Delete webhook",
+  "tags": [
+    "Webhooks"
+  ]
+}

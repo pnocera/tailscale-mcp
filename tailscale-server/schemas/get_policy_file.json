@@ -1,0 +1,34 @@
+{
+  "description": "Retrieves the current policy file for the given tailnet; this includes the ACL along with the rules and tests that have been defined. This method can return the policy file as JSON or HuJSON, depending on the Accept header. The response also includes an `ETag` header, which can be optionally included when &#91;setting the policy file&#93;(#tag/policyfile/post/tailnet/&#123;tailnet&#125;/acl) to avoid missed updates. Learn more about &#91;policy file ACL syntax&#93;(https://tailscale.com/kb/1337/acl-syntax). OAuth Scope: `policy_file:read`.",
+  "operationId": "get_policy_file",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Response is encoded as JSON if `application/json` is requested, otherwise HuJSON will be returned.",
+      "name": "accept",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Request a detailed description of the tailnet policy file by providing `details=true` in the URL query string. Supplying any other value for `details`, or not sending the param, is treated as sending `details=false`. If using this, do not supply an `Accept` parameter in the header. The response will contain a JSON object with the fields: -`acl`: a base64-encoded string representation of the huJSON format. -`warnings`: array of strings for syntactically valid but nonsensical entries. -`errors`: an array of strings for parsing failures.",
+      "name": "details",
+      "required": false,
+      "type": "bool"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/acl",
+  "response": {
+    "schema": {
+      "type": "object"
+    }
+  },
+  "summary": "Get policy file",
+  "tags": [
+    "PolicyFile"
+  ]
+}

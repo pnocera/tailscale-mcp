@@ -1,0 +1,65 @@
+{
+  "description": "Replaces the list of global DNS nameservers for the given tailnet with the list supplied in the request. Note that changing the list of DNS nameservers may also affect the status of MagicDNS (if MagicDNS is on; learn about &#91;MagicDNS&#93;(https://tailscale.com/kb/1081)). If all nameservers have been removed, MagicDNS will be automatically disabled (until explicitly turned back on by the user).",
+  "operationId": "set_dns_nameservers",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/dns/nameservers",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "DNS nameservers.",
+        "example": [
+          "8.8.8.8",
+          "1.2.3.4"
+        ],
+        "name": "dns"
+      }
+    ],
+    "schema": {
+      "dns": {
+        "description": "DNS nameservers.\n",
+        "example": [
+          "8.8.8.8",
+          "1.2.3.4"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "properties": {
+        "dns": {
+          "description": "DNS nameservers.\n",
+          "example": [
+            "8.8.8.8",
+            "1.2.3.4"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "magicDNS": {
+          "description": "Whether MagicDNS is active for this tailnet.\n",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Set DNS nameservers",
+  "tags": [
+    "DNS"
+  ]
+}

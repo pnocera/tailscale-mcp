@@ -1,0 +1,197 @@
+{
+  "description": "Update the settings for a specific tailnet. OAuth Scope: `feature_settings`-required to update all settings except those governed by the below scopes. OAuth Scope: `logs:network`-required to update the `networkFlowLoggingOn` setting. OAuth Scope: `policy_file`-required to update the `aclsExternallyManagedOn` & `aclsExternalLink` settings.",
+  "operationId": "update_tailnet_settings",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/settings",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "Whether &#91;network flog logs&#93;(/kb/1219/network-flow-logs) are enabled for the tailnet.",
+        "example": false,
+        "name": "network_flow_logging_on"
+      },
+      {
+        "description": "Whether &#91;device approval&#93;(/kb/1099/device-approval) is enabled for the tailnet.",
+        "example": false,
+        "name": "devices_approval_on"
+      },
+      {
+        "description": "Prevents users from editing policies in the admin console to avoid conflicts with external management workflows like GitOps or Terraform.",
+        "example": false,
+        "name": "acls_externally_managed_on"
+      },
+      {
+        "description": "Whether &#91;regional routing&#93;(/kb/1115/high-availability#regional-routing) is enabled for the tailnet.",
+        "example": false,
+        "name": "regional_routing_on"
+      },
+      {
+        "description": "Whether &#91;auto updates&#93;(/kb/1067/update#auto-updates) are enabled for devices that belong to this tailnet.",
+        "example": false,
+        "name": "devices_auto_updates_on"
+      },
+      {
+        "description": "Whether &#91;identity collection&#93;(/kb/1326/device-identity) is enabled for &#91;device posture&#93;(/kb/1288/device-posture) integrations for the tailnet.",
+        "example": false,
+        "name": "posture_identity_collection_on"
+      },
+      {
+        "description": "Whether &#91;user approval&#93;(/kb/1239/user-approval) is enabled for this tailnet.",
+        "example": true,
+        "name": "users_approval_on"
+      },
+      {
+        "description": "The &#91;key expiry&#93;(/kb/1028/key-expiry) duration for devices on this tailnet.",
+        "example": 180,
+        "name": "devices_key_duration_days"
+      },
+      {
+        "description": "Which user roles are allowed to &#91;join external tailnets&#93;(/kb/1271/invite-any-user).",
+        "example": "admin",
+        "name": "users_role_allowed_to_join_external_tailnets"
+      },
+      {
+        "description": "Link to the external tailnet policy definition or management solution for this tailnet.",
+        "example": "https://github.com/example/tailnet-policy",
+        "name": "acls_external_link"
+      }
+    ],
+    "schema": {
+      "aclsExternalLink": {
+        "description": "Link to the external tailnet policy definition or management solution for this tailnet.\n",
+        "example": "https://github.com/example/tailnet-policy",
+        "format": "uri",
+        "type": "string"
+      },
+      "aclsExternallyManagedOn": {
+        "description": "Prevents users from editing policies in the admin console to avoid conflicts with external management workflows like GitOps or Terraform.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "devicesApprovalOn": {
+        "description": "Whether [device approval](/kb/1099/device-approval) is enabled for the tailnet.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "devicesAutoUpdatesOn": {
+        "description": "Whether [auto updates](/kb/1067/update#auto-updates) are enabled for devices that belong to this tailnet.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "devicesKeyDurationDays": {
+        "description": "The [key expiry](/kb/1028/key-expiry) duration for devices on this tailnet.\n",
+        "example": 180,
+        "maximum": 180.0,
+        "minimum": 1.0,
+        "type": "integer"
+      },
+      "networkFlowLoggingOn": {
+        "description": "Whether [network flog logs](/kb/1219/network-flow-logs) are enabled for the tailnet.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "postureIdentityCollectionOn": {
+        "description": "Whether [identity collection](/kb/1326/device-identity) is enabled for [device posture](/kb/1288/device-posture) integrations for the tailnet.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "regionalRoutingOn": {
+        "description": "Whether [regional routing](/kb/1115/high-availability#regional-routing) is enabled for the tailnet.\n",
+        "example": false,
+        "type": "boolean"
+      },
+      "usersApprovalOn": {
+        "description": "Whether [user approval](/kb/1239/user-approval) is enabled for this tailnet.\n",
+        "example": true,
+        "type": "boolean"
+      },
+      "usersRoleAllowedToJoinExternalTailnets": {
+        "description": "Which user roles are allowed to [join external tailnets](/kb/1271/invite-any-user).\n",
+        "enum": [
+          "none",
+          "admin",
+          "member"
+        ],
+        "example": "admin",
+        "type": "string"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "description": "Settings for a tailnet.\n",
+      "properties": {
+        "aclsExternalLink": {
+          "description": "Link to the external tailnet policy definition or management solution for this tailnet.\n",
+          "example": "https://github.com/example/tailnet-policy",
+          "format": "uri",
+          "type": "string"
+        },
+        "aclsExternallyManagedOn": {
+          "description": "Prevents users from editing policies in the admin console to avoid conflicts with external management workflows like GitOps or Terraform.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesApprovalOn": {
+          "description": "Whether [device approval](/kb/1099/device-approval) is enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesAutoUpdatesOn": {
+          "description": "Whether [auto updates](/kb/1067/update#auto-updates) are enabled for devices that belong to this tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesKeyDurationDays": {
+          "description": "The [key expiry](/kb/1028/key-expiry) duration for devices on this tailnet.\n",
+          "example": 180,
+          "maximum": 180,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "networkFlowLoggingOn": {
+          "description": "Whether [network flog logs](/kb/1219/network-flow-logs) are enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "postureIdentityCollectionOn": {
+          "description": "Whether [identity collection](/kb/1326/device-identity) is enabled for [device posture](/kb/1288/device-posture) integrations for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "regionalRoutingOn": {
+          "description": "Whether [regional routing](/kb/1115/high-availability#regional-routing) is enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "usersApprovalOn": {
+          "description": "Whether [user approval](/kb/1239/user-approval) is enabled for this tailnet.\n",
+          "example": true,
+          "type": "boolean"
+        },
+        "usersRoleAllowedToJoinExternalTailnets": {
+          "description": "Which user roles are allowed to [join external tailnets](/kb/1271/invite-any-user).\n",
+          "enum": [
+            "none",
+            "admin",
+            "member"
+          ],
+          "example": "admin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Update tailnet settings",
+  "tags": [
+    "TailnetSettings"
+  ]
+}

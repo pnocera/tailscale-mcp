@@ -1,0 +1,68 @@
+{
+  "description": "Retrieve all posture attributes for the specified device. This returns a JSON object of all the key-value pairs of posture attributes for the device. OAuth Scope: `devices:posture_attributes:read`.",
+  "operationId": "get_device_posture_attributes",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/attributes",
+  "response": {
+    "schema": {
+      "example": {
+        "attributes": {
+          "custom:diskEncryption": true,
+          "custom:myAttribute": "my_value",
+          "custom:myScore": 80,
+          "node:os": "linux",
+          "node:osVersion": "5.19.0-42-generic",
+          "node:tsAutoUpdate": false,
+          "node:tsReleaseTrack": "stable",
+          "node:tsStateEncrypted": false,
+          "node:tsVersion": "1.40.0"
+        },
+        "expiries": {
+          "custom:myScore": "2024-04-23T18:25:43.511Z"
+        }
+      },
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "x-additionalPropertiesName": "Posture attributes"
+          },
+          "description": "Contains all the posture attributes assigned to a node.\nAttribute values can be strings, numbers or booleans.\n",
+          "type": "object"
+        },
+        "expiries": {
+          "additionalProperties": {
+            "description": "Expiry time for a given posture attribute.",
+            "example": "2022-12-01T05:23:30Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": "Contains the expiry time for each posture attribute, if set.\n",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Get device posture attributes",
+  "tags": [
+    "Devices"
+  ]
+}

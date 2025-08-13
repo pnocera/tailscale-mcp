@@ -1,0 +1,42 @@
+{
+  "description": "Update the role for the specified user. Learn more about &#91;user roles&#93;(kb/1138/user-roles). OAuth Scope: `users`. > ⓘ User-based access tokens cannot update their own user's role.",
+  "operationId": "update_user_role",
+  "parameters": [
+    {
+      "description": "ID of the user.",
+      "name": "user_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/users/{userId}/role",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "The role of the user. Learn more about &#91;user roles&#93;(kb/1138/user-roles).",
+        "example": "member",
+        "name": "role"
+      }
+    ],
+    "schema": {
+      "role": {
+        "description": "The role of the user. Learn more about [user roles](kb/1138/user-roles).\n",
+        "enum": [
+          "owner",
+          "member",
+          "admin",
+          "it-admin",
+          "network-admin",
+          "billing-admin",
+          "auditor"
+        ],
+        "example": "member",
+        "type": "string"
+      }
+    }
+  },
+  "summary": "Update user role",
+  "tags": [
+    "Users"
+  ]
+}

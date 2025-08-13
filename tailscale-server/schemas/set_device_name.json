@@ -1,0 +1,33 @@
+{
+  "description": "When a device is added to a tailnet, its Tailscale &#91;device name&#93;(https://tailscale.com/kb/1098/machine-names) (also sometimes referred to as machine name) is generated from its OS hostname. The device name is the canonical name for the device on your tailnet. Device name changes immediately get propogated through your tailnet, so be aware that any existing &#91;Magic DNS&#93;(https://tailscale.com/kb/1081/magicdns) URLs using the old name will no longer work. OAuth Scope: `devices:core`.",
+  "operationId": "set_device_name",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/name",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "The new name for the device. This can be provided as either the fully qualified domain name for the device (e.g. \\\"nodename.your-domain.ts.net\\\") or just the base name (e.g. \\\"nodename\\\"). If `name` is unset or provided empty, the device's name is reset to be generated from its OS hostname.",
+        "example": "dev-server",
+        "name": "name"
+      }
+    ],
+    "schema": {
+      "name": {
+        "description": "The new name for the device.\n\nThis can be provided as either the fully qualified domain name for the device (e.g. \"nodename.your-domain.ts.net\")\nor just the base name (e.g. \"nodename\").\n\nIf `name` is unset or provided empty, the device's name is reset to be\ngenerated from its OS hostname.\n",
+        "example": "dev-server",
+        "type": "string"
+      }
+    }
+  },
+  "summary": "Set device name",
+  "tags": [
+    "Devices"
+  ]
+}

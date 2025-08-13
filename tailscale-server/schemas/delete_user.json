@@ -1,0 +1,17 @@
+{
+  "description": "> ⓘ This endpoint is available for the &#91;Personal and Enterprise plans&#93;(/pricing). Delete a user from their tailnet. Learn more about &#91;deleting users&#93;(/kb/1145/remove-team-members#deleting-users). OAuth Scope: `users`. > ⓘ User-based access tokens cannot delete their own user.",
+  "operationId": "delete_user",
+  "parameters": [
+    {
+      "description": "ID of the user.",
+      "name": "user_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/users/{userId}/delete",
+  "summary": "Delete a user",
+  "tags": [
+    "Users"
+  ]
+}

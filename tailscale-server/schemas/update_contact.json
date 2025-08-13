@@ -1,0 +1,39 @@
+{
+  "description": "Update the preferences for this type of contact. If the email address has changed, the system will send a verification email to confirm the change. OAuth Scope: `account_settings`.",
+  "operationId": "update_contact",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Type of contact.",
+      "name": "contact_type",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/contacts/{contactType}",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "The contact's email address.",
+        "example": "newuser@example.com",
+        "name": "email"
+      }
+    ],
+    "schema": {
+      "email": {
+        "description": "The contact's email address.",
+        "example": "newuser@example.com",
+        "type": "string"
+      }
+    }
+  },
+  "summary": "Update contact",
+  "tags": [
+    "Contacts"
+  ]
+}

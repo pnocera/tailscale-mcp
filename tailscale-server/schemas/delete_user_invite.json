@@ -1,0 +1,17 @@
+{
+  "description": "Deletes a specific user invite. > ⓘ Only permitted for user-owned keys, because invites require an inviting user.",
+  "operationId": "delete_user_invite",
+  "parameters": [
+    {
+      "description": "ID of the user invite.",
+      "name": "user_invite_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/user-invites/{userInviteId}",
+  "summary": "Delete a user invite",
+  "tags": [
+    "UserInvites"
+  ]
+}

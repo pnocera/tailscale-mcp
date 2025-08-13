@@ -1,0 +1,46 @@
+{
+  "description": "Retrieve the list of subnet routes that a device is advertising, as well as those that are enabled for it. Routes must be both advertised and enabled for a device to act as a subnet router or exit node. If a device has advertised routes, they are not exposed to traffic until they are enabled. Conversely, if routes are enabled before they are advertised, they are not available for routing until the device in question has advertised them. Learn more about &#91;subnet routers&#93;(/kb/1019/subnets) and &#91;exit nodes&#93;(/kb/1103/exit-nodes). OAuth Scope: `devices:routes:read`.",
+  "operationId": "list_device_routes",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/routes",
+  "response": {
+    "schema": {
+      "properties": {
+        "advertisedRoutes": {
+          "description": "The subnets this device requests to expose.\n",
+          "example": [
+            "10.0.0.0/16",
+            "192.168.1.0/24"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabledRoutes": {
+          "description": "The subnet routes for this device that have been approved by a tailnet admin.\n",
+          "example": [
+            "10.0.0.0/16",
+            "192.168.1.0/24"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List device routes",
+  "tags": [
+    "Devices"
+  ]
+}

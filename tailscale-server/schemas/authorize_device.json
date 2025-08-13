@@ -1,0 +1,31 @@
+{
+  "description": "This call marks a device as authorized or revokes its authorization for tailnets where device authorization is required, according to the authorized field in the payload. OAuth Scope: `devices:core`.",
+  "operationId": "authorize_device",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/authorized",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "-If `true`, authorize a new device or re-authorize a previously deauthorized device. -If `false`, deauthorize an authorized device.",
+        "name": "authorized"
+      }
+    ],
+    "schema": {
+      "authorized": {
+        "description": "- If `true`, authorize a new device or re-authorize a previously deauthorized device.\n- If `false`, deauthorize an authorized device.\n",
+        "type": "boolean"
+      }
+    }
+  },
+  "summary": "Authorize device",
+  "tags": [
+    "Devices"
+  ]
+}

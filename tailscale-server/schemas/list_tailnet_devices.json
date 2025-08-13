@@ -1,0 +1,323 @@
+{
+  "description": "Lists the devices in a tailnet. OAuth Scope: `devices:core:read`.",
+  "operationId": "list_tailnet_devices",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Optionally controls whether the response returns **all** fields or only a predefined subset of fields. Currently, there are two supported options: -**`all`:** return all fields in the response -**`default`:** return the following fields -`addresses` -`id` -`nodeId` -`user` -`name` -`hostname` -`clientVersion` -`updateAvailable` -`os` -`created` -`lastSeen` -`keyExpiryDisabled` -`expires` -`authorized` -`isExternal` -`machineKey` -`nodeKey` -`blocksIncomingConnections` -`tailnetLockKey` -`tailnetLockError` -`tags` -`isEphemeral` If the `fields` parameter is not supplied, then the default (limited fields) option is used.",
+      "name": "fields",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/devices",
+  "response": {
+    "schema": {
+      "properties": {
+        "devices": {
+          "items": {
+            "description": "A Tailscale device (sometimes referred to as *node* or *machine*), is any computer or mobile device that joins a tailnet.\n\nEach device has a unique ID (`nodeId` in the schema below) that is used to identify the device in API calls.\nThis ID can be found by going to the [Machines](https://login.tailscale.com/admin/machines) page in the admin console,\nselecting the relevant device, then finding the ID in the Machine Details section.\nYou can also [list all devices](#tag/devices/get/tailnet/{tailnet}/devices) in the tailnet to get their `nodeId` values.\n",
+            "properties": {
+              "addresses": {
+                "description": "A list of Tailscale IP addresses for the device,\nincluding both IPv4 (formatted as 100.x.y.z)\nand IPv6 (formatted as fd7a:115c:a1e0:a:b:c:d:e) addresses.\n",
+                "items": {
+                  "example": [
+                    "100.87.74.78",
+                    "fd7a:115c:a1e0:ac82:4843:ca90:697d:c36e"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "advertisedRoutes": {
+                "description": "The subnets this device requests to expose.\nLearn more about subnet routes at https://tailscale.com/kb/1019/.\n",
+                "example": [
+                  "10.0.0.0/16",
+                  "192.168.1.0/24"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "authorized": {
+                "description": "'true' if the device has been authorized to join the tailnet; otherwise, 'false'.\nLearn more about device authorization at https://tailscale.com/kb/1099/.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "blocksIncomingConnections": {
+                "description": "'true' if the device is not allowed to accept any connections over Tailscale, including pings.\nLearn more in the \"Allow incoming connections\" section of https://tailscale.com/kb/1072/.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "clientConnectivity": {
+                "description": "clientConnectivity provides a report on the device's current physical network conditions.\n",
+                "example": {
+                  "clientSupports": {
+                    "hairPinning": false,
+                    "ipv6": false,
+                    "pcp": false,
+                    "pmp": false,
+                    "udp": false,
+                    "upnp": false
+                  },
+                  "endpoints": [
+                    "199.9.14.201:59128",
+                    "192.68.0.21:59128"
+                  ],
+                  "latency": {
+                    "Dallas": {
+                      "latencyMs": 60.463043
+                    },
+                    "New York City": {
+                      "latencyMs": 31.323811,
+                      "preferred": true
+                    }
+                  },
+                  "mappingVariesByDestIP": false
+                },
+                "properties": {
+                  "clientSupports": {
+                    "description": "Identifies features supported by the client.\n",
+                    "properties": {
+                      "hairPinning": {
+                        "description": "'true' if your router can route connections\nfrom endpoints on your LAN back to your LAN using those endpoints’\nglobally-mapped IPv4 addresses/ports.\n",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "ipv6": {
+                        "description": "'true' if the device OS supports IPv6,\nregardless of whether IPv6 internet connectivity is available.\n",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "pcp": {
+                        "description": "'true' if PCP port-mapping service exists on your router.\n",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "pmp": {
+                        "description": "'true' if NAT-PMP port-mapping service exists on your router.\n",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "udp": {
+                        "description": "'true' if UDP traffic is enabled on the current network;\nif 'false', Tailscale may be unable to make direct connections, and will rely on our DERP servers.\n",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "upnp": {
+                        "description": "'true' if UPnP port-mapping service exists on your router.\n",
+                        "example": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "endpoints": {
+                    "description": "Client's magicsock UDP IP:port endpoints (IPv4 or IPv6).\n",
+                    "example": [
+                      "199.9.14.201:59128",
+                      "192.68.0.21:59128"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "latency": {
+                    "additionalProperties": {
+                      "properties": {
+                        "latencyMs": {
+                          "description": "Current latency to DERP server.\n",
+                          "format": "float",
+                          "type": "number"
+                        },
+                        "preferred": {
+                          "description": "'true' for the node's preferred DERP server for incoming traffic.\n",
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object",
+                      "x-additionalPropertiesName": "DERP server location"
+                    },
+                    "description": "Map of DERP server locations and their current latency.",
+                    "example": {
+                      "Dallas": {
+                        "latencyMs": 60.463043
+                      },
+                      "New York City": {
+                        "latencyMs": 31.323811,
+                        "preferred": true
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "mappingVariesByDestIP": {
+                    "description": "'true' if the host's NAT mappings vary based on the destination IP.\n",
+                    "example": false,
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "clientVersion": {
+                "description": "The version of the Tailscale client\nsoftware; this is empty for external devices.\n",
+                "example": "v1.36.0",
+                "type": "string"
+              },
+              "created": {
+                "description": "The date on which the device was added\nto the tailnet; this is empty for external devices.\n",
+                "example": "2022-12-01T05:23:30Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "enabledRoutes": {
+                "description": "The subnet routes for this device that have been approved by a tailnet admin.\nLearn more about subnet routes at https://tailscale.com/kb/1019/.\n",
+                "example": [
+                  "10.0.0.0/16",
+                  "192.168.1.0/24"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "expires": {
+                "description": "The expiration date of the device's auth key.\nLearn more about key expiry at https://tailscale.com/kb/1028/.\n",
+                "example": "2023-05-30T04:44:05Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "hostname": {
+                "description": "The machine name in the admin console.\nLearn more about machine names at https://tailscale.com/kb/1098/.\n",
+                "example": "pangolin",
+                "type": "string"
+              },
+              "id": {
+                "description": "The legacy identifier for a device; you\ncan supply this value wherever {deviceId} is indicated in the\nendpoint. Note that although \"id\" is still accepted, \"nodeId\" is\npreferred.\n",
+                "example": "92960230385",
+                "type": "string"
+              },
+              "isEphemeral": {
+                "description": "'true' if the device is ephemeral.\nLearn more about ephemeral nodes at https://tailscale.com/kb/1111/ephemeral-nodes.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "isExternal": {
+                "description": "'true', indicates that a device is not a member of the tailnet, but is shared in to the tailnet;\nif 'false', the device is a member of the tailnet.\nLearn more about node sharing at https://tailscale.com/kb/1084/.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "keyExpiryDisabled": {
+                "description": "'true' if the keys for the device will not expire.\nLearn more at https://tailscale.com/kb/1028/.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "lastSeen": {
+                "description": "When device was last active on the tailnet.\n",
+                "example": "2022-12-01T05:23:30Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "machineKey": {
+                "description": "For internal use and is not required for any API operations.\nThis value is empty for external devices.\n",
+                "example": "",
+                "type": "string"
+              },
+              "multipleConnections": {
+                "description": "'true', indicates that multiple devices are currently connected using the same node key, which is usually a sign of node state being copied between machines.\nIf only one device is connected using this node's key, the field is omitted.\nIf the number of live connections goes back to 0 or 1, this field is also omitted, meaning it's not sticky. In case an attacker steals node state from a legitimate node, they can mask their activities by not connecting concurrently with the legitimate node.\n",
+                "example": true,
+                "type": "boolean"
+              },
+              "name": {
+                "description": "The MagicDNS name of the device.\nLearn more about MagicDNS at https://tailscale.com/kb/1081/.\n",
+                "example": "pangolin.tailfe8c.ts.net",
+                "type": "string"
+              },
+              "nodeId": {
+                "description": "The preferred identifier for a device;\nsupply this value wherever {deviceId} is indicated in the endpoint.\n",
+                "example": "n292kg92CNTRL",
+                "type": "string"
+              },
+              "nodeKey": {
+                "description": "Mostly for internal use, required for select operations, such as adding a node to a locked tailnet.\nLearn about tailnet locks at https://tailscale.com/kb/1226/.\n",
+                "example": "nodekey:01234567890abcdef",
+                "type": "string"
+              },
+              "os": {
+                "description": "The operating system that the device is running.\n",
+                "example": "linux",
+                "type": "string"
+              },
+              "postureIdentity": {
+                "description": "> ⓘ This field is available for [Enterprise plans](/pricing).\n\nContains extra identifiers from the device when the tailnet it is connected to has device posture identification collection enabled.\nIf the device has not opted-in to posture identification collection, this will contain {\"disabled\": true}.\nLearn more about posture identity at https://tailscale.com/kb/1326/device-identity.\n",
+                "example": {
+                  "serialNumbers": [
+                    "CP74LFQJXM"
+                  ]
+                },
+                "properties": {
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "serialNumbers": {
+                    "example": [
+                      "CP74LFQJXM"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "tags": {
+                "description": "Lets you assign an identity to a device that is separate from human users, and use it as part of an ACL to restrict access.\nOnce a device is tagged, the tag is the owner of that device.\nA single node can have multiple tags assigned.\nThis value is empty for external devices.\nLearn more about tags at https://tailscale.com/kb/1068/.\n",
+                "example": [
+                  "tag:golink"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "tailnetLockError": {
+                "description": "Indicates an issue with the tailnet lock node-key signature on this device.\nThis field is only populated when tailnet lock is enabled.\n",
+                "example": "",
+                "type": "string"
+              },
+              "tailnetLockKey": {
+                "description": "The node's tailnet lock key.\nEvery node generates a tailnet lock key (so the value will be present) even if tailnet lock is not enabled.\nLearn more about tailnet lock at https://tailscale.com/kb/1226/.\n",
+                "example": "",
+                "type": "string"
+              },
+              "updateAvailable": {
+                "description": "'true' if a Tailscale client version\nupgrade is available. This value is empty for external devices.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "user": {
+                "description": "The user who registered the node. For untagged nodes,\n this user is the device owner.\n",
+                "example": "amelie@example.com",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List tailnet devices",
+  "tags": [
+    "Devices"
+  ]
+}

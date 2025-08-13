@@ -1,0 +1,17 @@
+{
+  "description": "Mark a device's node key as expired. This will require the device to re-authenticate in order to connect to the tailnet. The device must belong to the requesting user's tailnet. OAuth Scope: `devices:core`.",
+  "operationId": "expire_device_key",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/expire",
+  "summary": "Expire a device's key",
+  "tags": [
+    "Devices"
+  ]
+}

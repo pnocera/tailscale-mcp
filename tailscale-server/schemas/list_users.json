@@ -1,0 +1,134 @@
+{
+  "description": "List all users of a tailnet. OAuth Scope: `users:read`.",
+  "operationId": "list_users",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Allows for filtering the output by user type.",
+      "name": "type",
+      "required": false,
+      "type": "String"
+    },
+    {
+      "description": "Allows for filtering the output by user role. Learn more about &#91;user roles&#93;(kb/1138/user-roles).",
+      "name": "role",
+      "required": false,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/users",
+  "response": {
+    "schema": {
+      "properties": {
+        "users": {
+          "items": {
+            "description": "Representation of a user within a tailnet.\n",
+            "properties": {
+              "created": {
+                "description": "The time the user joined their tailnet.\n",
+                "example": "2022-12-01T05:23:30Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "currentlyConnected": {
+                "description": "`true` when the user has a node currently connected to the control server.\n",
+                "example": true,
+                "type": "boolean"
+              },
+              "deviceCount": {
+                "description": "Number of devices the user owns.\n",
+                "example": 4,
+                "type": "number"
+              },
+              "displayName": {
+                "description": "The name of the user.\n",
+                "example": "Some User",
+                "type": "string"
+              },
+              "id": {
+                "description": "The unique identifier for the user.\nSupply this value wherever {userId} is indicated in an endpoint.\n",
+                "example": "123456",
+                "type": "string"
+              },
+              "lastSeen": {
+                "description": "The later of either:\n- The last time any of the user's nodes were connected to the network.\n- The last time the user authenticated to any tailscale service, including the admin panel.\n",
+                "example": "2022-12-01T05:23:30Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "loginName": {
+                "description": "The emailish login name of the user.\n",
+                "example": "someuser@example.com",
+                "type": "string"
+              },
+              "profilePicUrl": {
+                "description": "The profile pic URL for the user.\n",
+                "example": "",
+                "type": "string"
+              },
+              "role": {
+                "description": "The role of the user. Learn more about [user roles](kb/1138/user-roles).\n",
+                "enum": [
+                  "owner",
+                  "member",
+                  "admin",
+                  "it-admin",
+                  "network-admin",
+                  "billing-admin",
+                  "auditor"
+                ],
+                "example": "member",
+                "type": "string"
+              },
+              "status": {
+                "description": "The status of the user.\n",
+                "enum": [
+                  "active",
+                  "idle",
+                  "suspended",
+                  "needs-approval",
+                  "over-billing-limit"
+                ],
+                "example": "active",
+                "type": "string",
+                "x-enumDescriptions": {
+                  "active": "Last seen within 28 days.",
+                  "idle": "Last seen longer than 28 days.",
+                  "needs-approval": "Unable to join tailnet until approved.",
+                  "over-billing-limit": "Unable to join tailnet until billing count increased.",
+                  "suspended": "Suspended from accessing the tailnet."
+                }
+              },
+              "tailnetId": {
+                "description": "The tailnet that owns the user.\n",
+                "example": "example.com",
+                "type": "string"
+              },
+              "type": {
+                "description": "The type of relation this user has to the tailnet associated with the request.\n",
+                "enum": [
+                  "member",
+                  "shared"
+                ],
+                "example": "member",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List users",
+  "tags": [
+    "Users"
+  ]
+}

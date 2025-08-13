@@ -1,0 +1,17 @@
+{
+  "description": "Delete a specific posture integration. OAuth Scope: `feature_settings`.",
+  "operationId": "delete_posture_integration",
+  "parameters": [
+    {
+      "description": "Unique identifier for a posture integration.",
+      "name": "id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/posture/integrations/{id}",
+  "summary": "Delete a posture integration",
+  "tags": [
+    "DevicePosture"
+  ]
+}

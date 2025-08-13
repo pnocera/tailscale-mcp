@@ -1,0 +1,89 @@
+{
+  "description": "When given a user or IP port to match against, returns the tailnet policy rules that apply to that resource, without saving the policy file to the server.",
+  "operationId": "preview_rule_matches",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "Specify for which type of resource (user or IP port) matching rules are to be fetched. Read about &#91;previewing changes in the admin console&#93;(https://tailscale.com/kb/1018/#previewing-changes). OAuth Scope: `policy_file:read`.",
+      "name": "type",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "-If `type` is `user`, provide the email of a valid user with registered machines. -If `type` is `ipport`, provide an IP address + port: `10.0.0.1:80`. The supplied policy file is queried with this parameter to determine which rules match.",
+      "name": "preview_for",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/acl/preview",
+  "response": {
+    "schema": {
+      "properties": {
+        "matches": {
+          "items": {
+            "properties": {
+              "lineNumber": {
+                "description": "The rule's location in the policy file.\n",
+                "example": 19,
+                "type": "number"
+              },
+              "ports": {
+                "description": "Destinations that can be accessed.\n",
+                "example": [
+                  "*.*"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "users": {
+                "description": "Source entities affected by the rule.\n",
+                "example": [
+                  "*"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "users",
+              "ports",
+              "lineNumber"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "previewFor": {
+          "description": "Echoes the `previewFor` provided in the request.\n",
+          "example": "user1@example.com",
+          "type": "string"
+        },
+        "type": {
+          "description": "Echoes the `type` provided in the request.\n",
+          "example": "user",
+          "type": "string"
+        }
+      },
+      "required": [
+        "matches",
+        "type",
+        "previewFor"
+      ],
+      "type": "object"
+    }
+  },
+  "summary": "Preview rule matches",
+  "tags": [
+    "PolicyFile"
+  ]
+}

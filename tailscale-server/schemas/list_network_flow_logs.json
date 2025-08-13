@@ -1,0 +1,348 @@
+{
+  "description": "List all network flow logs for a tailnet. OAuth Scope: `logs:network:read`.",
+  "operationId": "list_network_flow_logs",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The start of the time window for which to retrieve logs, in RFC 3339 format.",
+      "name": "start",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The end of the time window for which to retrieve logs, in RFC 3339 format.",
+      "name": "end",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/logging/network",
+  "response": {
+    "schema": {
+      "description": "A structured response for all of a Tailnet's network flow logs over a period of time.",
+      "properties": {
+        "logs": {
+          "description": "Matching log entries, ordered chronologically.",
+          "items": {
+            "example": {
+              "end": "2024-06-06T15:26:26.583893Z",
+              "exitTraffic": [
+                {
+                  "dst": "108.86.185.126:443",
+                  "proto": "ipv4",
+                  "rxBytes": 10000,
+                  "rxPkts": 10,
+                  "src": "108.86.185.125:52343",
+                  "txBytes": 10000,
+                  "txPkts": 10
+                }
+              ],
+              "logged": "2024-06-06T15:27:26.583893Z",
+              "nodeId": "nBLYviWLGB21DEVEL",
+              "physicalTraffic": [
+                {
+                  "dst": "108.86.185.126:443",
+                  "proto": "ipv4",
+                  "rxBytes": 10000,
+                  "rxPkts": 10,
+                  "src": "108.86.185.125:52343",
+                  "txBytes": 10000,
+                  "txPkts": 10
+                }
+              ],
+              "start": "2024-06-06T15:25:26.583893Z",
+              "subnetTraffic": [
+                {
+                  "dst": "108.86.185.126:443",
+                  "proto": "ipv4",
+                  "rxBytes": 10000,
+                  "rxPkts": 10,
+                  "src": "108.86.185.125:52343",
+                  "txBytes": 10000,
+                  "txPkts": 10
+                }
+              ],
+              "virtualTraffic": [
+                {
+                  "dst": "108.86.185.126:443",
+                  "proto": "ipv4",
+                  "rxBytes": 10000,
+                  "rxPkts": 10,
+                  "src": "108.86.185.125:52343",
+                  "txBytes": 10000,
+                  "txPkts": 10
+                }
+              ]
+            },
+            "properties": {
+              "end": {
+                "description": "Time at which flow ended, in RFC 3339 format.",
+                "example": "2024-06-06T15:26:26.583893Z",
+                "type": "string"
+              },
+              "exitTraffic": {
+                "items": {
+                  "properties": {
+                    "dst": {
+                      "description": "Destination addr:port.",
+                      "example": "108.86.185.126:443",
+                      "type": "string"
+                    },
+                    "proto": {
+                      "description": "IP protocol name (or number if no name used).",
+                      "enum": [
+                        "ah",
+                        "dccp",
+                        "egp",
+                        "esp",
+                        "gre",
+                        "icmp",
+                        "igmp",
+                        "igp",
+                        "ipv4",
+                        "ipv6-icmp",
+                        "sctp",
+                        "tcp",
+                        "udp"
+                      ],
+                      "example": "ipv4",
+                      "type": "string"
+                    },
+                    "rxBytes": {
+                      "description": "Number of bytes received.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "rxPkts": {
+                      "description": "Number of packets received.",
+                      "example": 10,
+                      "type": "integer"
+                    },
+                    "src": {
+                      "description": "Source addr:port.",
+                      "example": "108.86.185.125:52343",
+                      "type": "string"
+                    },
+                    "txBytes": {
+                      "description": "Number of bytes sent.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "txPkts": {
+                      "description": "Number of packets sent.",
+                      "example": 10,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "logged": {
+                "description": "Timestamp of the flow log, in RFC 3339 format.",
+                "example": "2024-06-06T15:27:26.583893Z",
+                "type": "string"
+              },
+              "nodeId": {
+                "description": "Identifier of the node.",
+                "example": "nBLYviWLGB21DEVEL",
+                "type": "string"
+              },
+              "physicalTraffic": {
+                "items": {
+                  "properties": {
+                    "dst": {
+                      "description": "Destination addr:port.",
+                      "example": "108.86.185.126:443",
+                      "type": "string"
+                    },
+                    "proto": {
+                      "description": "IP protocol name (or number if no name used).",
+                      "enum": [
+                        "ah",
+                        "dccp",
+                        "egp",
+                        "esp",
+                        "gre",
+                        "icmp",
+                        "igmp",
+                        "igp",
+                        "ipv4",
+                        "ipv6-icmp",
+                        "sctp",
+                        "tcp",
+                        "udp"
+                      ],
+                      "example": "ipv4",
+                      "type": "string"
+                    },
+                    "rxBytes": {
+                      "description": "Number of bytes received.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "rxPkts": {
+                      "description": "Number of packets received.",
+                      "example": 10,
+                      "type": "integer"
+                    },
+                    "src": {
+                      "description": "Source addr:port.",
+                      "example": "108.86.185.125:52343",
+                      "type": "string"
+                    },
+                    "txBytes": {
+                      "description": "Number of bytes sent.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "txPkts": {
+                      "description": "Number of packets sent.",
+                      "example": 10,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "start": {
+                "description": "Time at which flow started, in RFC 3339 format.",
+                "example": "2024-06-06T15:25:26.583893Z",
+                "type": "string"
+              },
+              "subnetTraffic": {
+                "items": {
+                  "properties": {
+                    "dst": {
+                      "description": "Destination addr:port.",
+                      "example": "108.86.185.126:443",
+                      "type": "string"
+                    },
+                    "proto": {
+                      "description": "IP protocol name (or number if no name used).",
+                      "enum": [
+                        "ah",
+                        "dccp",
+                        "egp",
+                        "esp",
+                        "gre",
+                        "icmp",
+                        "igmp",
+                        "igp",
+                        "ipv4",
+                        "ipv6-icmp",
+                        "sctp",
+                        "tcp",
+                        "udp"
+                      ],
+                      "example": "ipv4",
+                      "type": "string"
+                    },
+                    "rxBytes": {
+                      "description": "Number of bytes received.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "rxPkts": {
+                      "description": "Number of packets received.",
+                      "example": 10,
+                      "type": "integer"
+                    },
+                    "src": {
+                      "description": "Source addr:port.",
+                      "example": "108.86.185.125:52343",
+                      "type": "string"
+                    },
+                    "txBytes": {
+                      "description": "Number of bytes sent.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "txPkts": {
+                      "description": "Number of packets sent.",
+                      "example": 10,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "virtualTraffic": {
+                "items": {
+                  "properties": {
+                    "dst": {
+                      "description": "Destination addr:port.",
+                      "example": "108.86.185.126:443",
+                      "type": "string"
+                    },
+                    "proto": {
+                      "description": "IP protocol name (or number if no name used).",
+                      "enum": [
+                        "ah",
+                        "dccp",
+                        "egp",
+                        "esp",
+                        "gre",
+                        "icmp",
+                        "igmp",
+                        "igp",
+                        "ipv4",
+                        "ipv6-icmp",
+                        "sctp",
+                        "tcp",
+                        "udp"
+                      ],
+                      "example": "ipv4",
+                      "type": "string"
+                    },
+                    "rxBytes": {
+                      "description": "Number of bytes received.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "rxPkts": {
+                      "description": "Number of packets received.",
+                      "example": 10,
+                      "type": "integer"
+                    },
+                    "src": {
+                      "description": "Source addr:port.",
+                      "example": "108.86.185.125:52343",
+                      "type": "string"
+                    },
+                    "txBytes": {
+                      "description": "Number of bytes sent.",
+                      "example": 1000,
+                      "type": "integer"
+                    },
+                    "txPkts": {
+                      "description": "Number of packets sent.",
+                      "example": 10,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List network flow logs",
+  "tags": [
+    "Logging"
+  ]
+}

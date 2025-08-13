@@ -1,0 +1,190 @@
+{
+  "description": "Returns a list of active auth keys, API access tokens and OAuth clients. If the parameter &#123;all&#125; was not specified, the set of keys returned depends on the access token used to make the request: -If the API call is made with a user-owned API access token, this returns only the keys owned by that user. -If the API call is made with an access token derived from an OAuth client, this returns all OAuth clients for the tailnet. OAuth Scope: `api_access_tokens:read` grants access to personal API access tokens. OAuth Scope: `auth_keys:read` grants access to machine auth keys. OAuth Scope: `oauth_keys:read` grants access to OAuth clients and OAuth tokens.",
+  "operationId": "list_tailnet_keys",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "If set to true, this will return all auth keys, API access tokens and OAuth clients for the tailnet.",
+      "name": "all",
+      "required": true,
+      "type": "bool"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/keys",
+  "response": {
+    "schema": {
+      "properties": {
+        "keys": {
+          "description": "A list of the active keys.",
+          "example": [
+            {
+              "created": "yyyy-mm-ddThh:mm:ssZ",
+              "description\"": "test key",
+              "id": "XXXX14CNTRL",
+              "keyType": "client",
+              "scopes": [
+                "all"
+              ],
+              "userId": "uscwcTtzzo11DEVEL"
+            },
+            {
+              "created": "yyyy-mm-ddThh:mm:ssZ",
+              "description": "production key",
+              "expires": "yyyy-mm-ddThh:mm:ssZ",
+              "expirySeconds": 7776000,
+              "id": "XXXXZ3CNTRL",
+              "keyType": "api",
+              "scopes": [
+                "all"
+              ],
+              "userId": "uscwcTtzzo11DEVEL"
+            },
+            {
+              "capabilities": {
+                "devices": {
+                  "create": {
+                    "ephemeral": false,
+                    "preauthorized": true,
+                    "reusable": true,
+                    "tags": [
+                      "tag:example"
+                    ]
+                  }
+                }
+              },
+              "created": "yyyy-mm-ddThh:mm:ssZ",
+              "description": "dev access",
+              "expires": "yyyy-mm-ddThh:mm:ssZ",
+              "expirySeconds": 7776000,
+              "id": "XXXX43CNTRL",
+              "keyType": "auth",
+              "userId": "uscwcTtzzo11DEVEL"
+            }
+          ],
+          "items": {
+            "description": "An API access token or Auth Key.\n",
+            "properties": {
+              "capabilities": {
+                "description": "`capabilities` is a mapping of resources to permissible actions.\n",
+                "properties": {
+                  "devices": {
+                    "description": "`devices` specifies the key's permissions over devices.\nThis field is only populated for auth keys.\n",
+                    "properties": {
+                      "create": {
+                        "description": "`create` specifies the key's permissions when creating devices.\n",
+                        "properties": {
+                          "ephemeral": {
+                            "description": "ephemeral for auth keys only; ephemeral keys are used to connect and then clean up short-lived devices.\nLearn about ephemeral nodes at https://tailscale.com/kb/1111/.\n",
+                            "example": false,
+                            "type": "boolean"
+                          },
+                          "preauthorized": {
+                            "description": "preauthorized for auth keys only; these are also referred to as \"pre-approved\" keys. 'true' means that devices\nregistered with this key won't require additional approval from a tailnet admin.\nLearn about device approval at https://tailscale.com/kb/1099/.\n",
+                            "example": true,
+                            "type": "boolean"
+                          },
+                          "reusable": {
+                            "description": "reusable for auth keys only; reusable auth keys can be used multiple times to register different devices.\nLearn more about reusable auth keys at https://tailscale.com/kb/1085/#types-of-auth-keys.\n",
+                            "example": true,
+                            "type": "boolean"
+                          },
+                          "tags": {
+                            "description": "tags are the tags that will be set on devices registered with this key.\nLearn about tags at https://tailscale.com/kb/1068/.\n\nWhether tags are required or optional depends on the owner of the auth key:\n- When creating an auth key owned by the tailnet (using OAuth), it must have tags. The auth tags specified for that new auth key must exactly match the tags that are on the OAuth client used to create that auth key (or they must be tags that are owned by the tags that are on the OAuth client used to create the auth key).\n- When creating an auth key owned by a user (using a user's access token), tags are optional.\n",
+                            "items": {
+                              "example": "tag:example",
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "created": {
+                "example": "2021-12-09T23:22:39Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "description": {
+                "example": "dev access",
+                "type": "string"
+              },
+              "expires": {
+                "example": "2022-03-09T23:22:39Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "expirySeconds": {
+                "description": "Duration in seconds until the key expires.\nOnly applies to auth keys.\n",
+                "example": 7776000,
+                "type": "number"
+              },
+              "id": {
+                "example": "k123456CNTRL",
+                "type": "string"
+              },
+              "invalid": {
+                "description": "Response for a revoked (deleted) or expired key will have an `invalid` field set to true.\n",
+                "example": false,
+                "type": "boolean"
+              },
+              "key": {
+                "description": "The secret key material (only populated at creation time).",
+                "example": "tskey-auth-xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "type": "string"
+              },
+              "keyType": {
+                "description": "The type of key. Can be one of \"auth\", \"client\" or \"api\".\n- \"auth\" refers to machine auth keys.\n- \"client\" refers to OAuth clients.\n- \"api\" refers to personal API access tokens or tokens generated using an OAuth client.\n",
+                "example": "auth",
+                "type": "string"
+              },
+              "revoked": {
+                "example": "2022-03-12T23:22:39Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "scopes": {
+                "description": "A list of scopes granted to the key.\nOnly applies to OAuth clients and API access tokens.\n",
+                "items": {
+                  "example": "all:read",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "tags": {
+                "description": "A list of tags associated to the OAuth client. \nAuth keys created with this client must have these exact tags, or tags owned by the client's tags. \nMandatory if the scopes include \"devices:core\" or \"auth_keys\". \nOnly applies to OAuth clients.\n",
+                "items": {
+                  "example": "tag:example",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "userId": {
+                "description": "ID of the user who created this key, empty for keys created by OAuth clients.\n",
+                "example": "uscwcTtzzo11DEVEL",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "List tailnet keys",
+  "tags": [
+    "Keys"
+  ]
+}

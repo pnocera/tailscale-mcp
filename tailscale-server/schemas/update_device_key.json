@@ -1,0 +1,33 @@
+{
+  "description": "When a device is added to a tailnet, its key expiry is set according to the tailnet's key expiry setting. If the key is not refreshed and expires, the device can no longer communicate with other devices in the tailnet. OAuth Scope: `devices:core`.",
+  "operationId": "update_device_key",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/key",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "-If `true`, disable the device's key expiry. The original key expiry time is still maintained. Upon re-enabling, the key will expire at that original time. -If `false`, enable the device's key expiry. Sets the key to expire at the original expiry time prior to disabling. The key may already have expired. In that case, the device must be re-authenticated.",
+        "example": true,
+        "name": "key_expiry_disabled"
+      }
+    ],
+    "schema": {
+      "keyExpiryDisabled": {
+        "description": "- If `true`, disable the device's key expiry. The original key expiry time is still maintained. Upon re-enabling, the key will expire at that original time.\n- If `false`, enable the device's key expiry. Sets the key to expire at the original expiry time prior to disabling. The key may already have expired. In that case, the device must be re-authenticated.\n",
+        "example": true,
+        "type": "boolean"
+      }
+    }
+  },
+  "summary": "Update device key",
+  "tags": [
+    "Devices"
+  ]
+}

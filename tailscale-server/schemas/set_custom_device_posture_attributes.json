@@ -1,0 +1,108 @@
+{
+  "description": "Create or update a custom posture attribute on the specified device. User-managed attributes must be in the custom namespace, which is indicated by prefixing the attribute key with `custom:`. Custom device posture attributes are available for the Personal and Enterprise plans. OAuth Scope: `devices:posture_attributes`.",
+  "operationId": "set_custom_device_posture_attributes",
+  "parameters": [
+    {
+      "description": "ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used.",
+      "name": "device_id",
+      "required": true,
+      "type": "String"
+    },
+    {
+      "description": "The name of the posture attribute to set. This must be prefixed with `custom`: Keys have a maximum length of 50 characters including the namespace, and can only contain letters, numbers, underscores, and colon. Keys are case-sensitive. Keys must be unique, but are checked for uniqueness in a case-insensitive manner. For example, `custom:MyAttribute` and `custom:myattribute` cannot both be set within a single tailnet. All values for a given key need to be of the same type, which is determined when the first value is written for a given key. For example, `custom:myattribute` cannot have a numeric value (`87`) for one node and a string value (`\\\"78\\\"`) for another node within the same tailnet.",
+      "name": "attribute_key",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device/{deviceId}/attributes/{attributeKey}",
+  "requestBody": {
+    "properties": [
+      {
+        "description": "An optional comment indicating a reason why an attribute is set, which will be added to the audit log.",
+        "name": "comment"
+      },
+      {
+        "description": "A value can be either a string, number or boolean. A string value can have a maximum length of 50 characters, and can only contain letters, numbers, underscores, and periods. A number value is an integer and must be a JSON safe number (up to 2^53-1).",
+        "example": "my_value",
+        "name": "value"
+      },
+      {
+        "description": "An optional expiry time for a given posture attribute. If set, Tailscale will automatically remove the attribute within a few minutes after the specified time.",
+        "example": "2022-12-01T05:23:30Z",
+        "name": "expiry"
+      }
+    ],
+    "schema": {
+      "comment": {
+        "description": "An optional comment indicating a reason why an attribute is set,\nwhich will be added to the audit log.\n",
+        "type": "string"
+      },
+      "expiry": {
+        "description": "An optional expiry time for a given posture attribute. If set, Tailscale\nwill automatically remove the attribute within a few minutes after the specified\ntime.\n",
+        "example": "2022-12-01T05:23:30Z",
+        "format": "date-time",
+        "type": "string"
+      },
+      "value": {
+        "description": "A value can be either a string, number or boolean.\n\nA string value can have a maximum length of 50 characters,\nand can only contain letters, numbers, underscores, and periods.\n\nA number value is an integer and must be a JSON safe number (up to 2^53 - 1).\n",
+        "example": "my_value"
+      }
+    }
+  },
+  "response": {
+    "schema": {
+      "example": {
+        "attributes": {
+          "custom:diskEncryption": true,
+          "custom:myAttribute": "my_value",
+          "custom:myScore": 80,
+          "node:os": "linux",
+          "node:osVersion": "5.19.0-42-generic",
+          "node:tsAutoUpdate": false,
+          "node:tsReleaseTrack": "stable",
+          "node:tsStateEncrypted": false,
+          "node:tsVersion": "1.40.0"
+        },
+        "expiries": {
+          "custom:myScore": "2024-04-23T18:25:43.511Z"
+        }
+      },
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "x-additionalPropertiesName": "Posture attributes"
+          },
+          "description": "Contains all the posture attributes assigned to a node.\nAttribute values can be strings, numbers or booleans.\n",
+          "type": "object"
+        },
+        "expiries": {
+          "additionalProperties": {
+            "description": "Expiry time for a given posture attribute.",
+            "example": "2022-12-01T05:23:30Z",
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": "Contains the expiry time for each posture attribute, if set.\n",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Set custom device posture attributes",
+  "tags": [
+    "Devices"
+  ]
+}

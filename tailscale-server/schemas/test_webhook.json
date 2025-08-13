@@ -1,0 +1,17 @@
+{
+  "description": "Test a specific webhook by sending out a test event to the endpoint URL. This endpoint queues the event which is sent out asynchronously. If your webhook is configured correctly, within a few seconds your webhook endpoint should receive an event with type of \\\"test\\\". OAuth Scope: `webhooks`.",
+  "operationId": "test_webhook",
+  "parameters": [
+    {
+      "description": "ID for the webhook endpoint.",
+      "name": "endpoint_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/webhooks/{endpointId}/test",
+  "summary": "Test a webhook",
+  "tags": [
+    "Webhooks"
+  ]
+}

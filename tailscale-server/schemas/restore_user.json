@@ -1,0 +1,17 @@
+{
+  "description": "> ⓘ This endpoint is available for the &#91;Personal and Enterprise plans&#93;(/pricing). Restores a suspended user's access to their tailnet. Learn more about &#91;restoring users&#93;(/kb/1145/remove-team-members#restoring-users). OAuth Scope: `users`. > ⓘ User-based access tokens cannot restore their own user.",
+  "operationId": "restore_user",
+  "parameters": [
+    {
+      "description": "ID of the user.",
+      "name": "user_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/users/{userId}/restore",
+  "summary": "Restore a user",
+  "tags": [
+    "Users"
+  ]
+}

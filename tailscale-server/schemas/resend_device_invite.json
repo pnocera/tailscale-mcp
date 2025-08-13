@@ -1,0 +1,17 @@
+{
+  "description": "Resend a device invite by email. You can only use this if the specified invite was originally created with an email specified. Refer to &#91;creating device invites for a device&#93;(#tag/deviceinvites/post/device/&#123;deviceId&#125;/device-invites). Note: Invite resends are rate limited to one per minute. Note that device invites cannot be resent using an API access token generated from an OAuth client as the shared device is scoped to a user.",
+  "operationId": "resend_device_invite",
+  "parameters": [
+    {
+      "description": "ID of the device invite.",
+      "name": "device_invite_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/device-invites/{deviceInviteId}/resend",
+  "summary": "Resend a device invite",
+  "tags": [
+    "DeviceInvites"
+  ]
+}

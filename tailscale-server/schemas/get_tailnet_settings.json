@@ -1,0 +1,83 @@
+{
+  "description": "Retrieve the settings for a specific tailnet. OAuth Scope: `feature_settings:read`-required to view all settings except those governed by the below scopes. OAuth Scope: `logs:network:read`-required to view the `networkFlowLoggingOn` setting. OAuth Scope: `policy_file:read`-required to view the `aclsExternallyManagedOn` & `aclsExternalLink` settings.",
+  "operationId": "get_tailnet_settings",
+  "parameters": [
+    {
+      "description": "The tailnet organization name. When specifying a tailnet in the API, you can: -Provide a dash (`-`) to reference the default tailnet of the access token being used to make the API call. This is the best option for most users. Your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/-/...\\\" ``` -Provide the **organization** name found on the **&#91;General Settings&#93;(https://login.tailscale.com/admin/settings/general)** page of the Tailscale admin console (not to be confused with the \\\"tailnet name\\\" found in the DNS tab). For example, if your organization name is `alice@example.com`, your API calls would start: ```sh curl \\\"https://api.tailscale.com/api/v2/tailnet/alice@example.com/...\\\" ``` Learn more about &#91;tailnet organization names&#93;(https://tailscale.com/kb/1217/tailnet-name#organization-name).",
+      "name": "tailnet",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/tailnet/{tailnet}/settings",
+  "response": {
+    "schema": {
+      "description": "Settings for a tailnet.\n",
+      "properties": {
+        "aclsExternalLink": {
+          "description": "Link to the external tailnet policy definition or management solution for this tailnet.\n",
+          "example": "https://github.com/example/tailnet-policy",
+          "format": "uri",
+          "type": "string"
+        },
+        "aclsExternallyManagedOn": {
+          "description": "Prevents users from editing policies in the admin console to avoid conflicts with external management workflows like GitOps or Terraform.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesApprovalOn": {
+          "description": "Whether [device approval](/kb/1099/device-approval) is enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesAutoUpdatesOn": {
+          "description": "Whether [auto updates](/kb/1067/update#auto-updates) are enabled for devices that belong to this tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "devicesKeyDurationDays": {
+          "description": "The [key expiry](/kb/1028/key-expiry) duration for devices on this tailnet.\n",
+          "example": 180,
+          "maximum": 180,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "networkFlowLoggingOn": {
+          "description": "Whether [network flog logs](/kb/1219/network-flow-logs) are enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "postureIdentityCollectionOn": {
+          "description": "Whether [identity collection](/kb/1326/device-identity) is enabled for [device posture](/kb/1288/device-posture) integrations for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "regionalRoutingOn": {
+          "description": "Whether [regional routing](/kb/1115/high-availability#regional-routing) is enabled for the tailnet.\n",
+          "example": false,
+          "type": "boolean"
+        },
+        "usersApprovalOn": {
+          "description": "Whether [user approval](/kb/1239/user-approval) is enabled for this tailnet.\n",
+          "example": true,
+          "type": "boolean"
+        },
+        "usersRoleAllowedToJoinExternalTailnets": {
+          "description": "Which user roles are allowed to [join external tailnets](/kb/1271/invite-any-user).\n",
+          "enum": [
+            "none",
+            "admin",
+            "member"
+          ],
+          "example": "admin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "summary": "Get tailnet settings",
+  "tags": [
+    "TailnetSettings"
+  ]
+}

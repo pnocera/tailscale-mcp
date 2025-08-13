@@ -1,0 +1,17 @@
+{
+  "description": "Resend a user invite by email. You can only use this if the specified invite was originally created with an email specified. Refer to &#91;creating user invites for a tailnet&#93;(#tag/userinvites/post/tailnet/&#123;tailnet&#125;/user-invites). Note: Invite resends are rate limited to one per minute. > ⓘ Only permitted for user-owned keys, because invites require an inviting user.",
+  "operationId": "resend_user_invite",
+  "parameters": [
+    {
+      "description": "ID of the user invite.",
+      "name": "user_invite_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/user-invites/{userInviteId}/resend",
+  "summary": "Resend a user invite",
+  "tags": [
+    "UserInvites"
+  ]
+}

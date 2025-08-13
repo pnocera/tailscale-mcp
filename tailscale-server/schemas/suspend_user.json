@@ -1,0 +1,17 @@
+{
+  "description": "> ⓘ This endpoint is available for the &#91;Personal and Enterprise plans&#93;(/pricing). Suspends a user from their tailnet. Learn more about &#91;suspending users&#93;(/kb/1145/remove-team-members#suspending-users). OAuth Scope: `users`. > ⓘ User-based access tokens cannot suspend their own user.",
+  "operationId": "suspend_user",
+  "parameters": [
+    {
+      "description": "ID of the user.",
+      "name": "user_id",
+      "required": true,
+      "type": "String"
+    }
+  ],
+  "path": "/users/{userId}/suspend",
+  "summary": "Suspend a user",
+  "tags": [
+    "Users"
+  ]
+}
